@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+
+      - name: Install server
+        run: npm ci
+
+      - name: Install client
+        run: npm ci --prefix client
+
+      # CI=true turns build warnings into errors.
+      - name: Build client
+        run: npm run build --prefix client
+        env:
+          CI: "true"
+
+      # No API key needed: this only proves the server starts and responds.
+      - name: Start server and check health
+        run: |
+          node server/index.js &
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-connrefused http://localhost:3001/api/health
+        env:
+          PORT: "3001"

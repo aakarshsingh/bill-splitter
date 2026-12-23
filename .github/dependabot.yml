@@ -1,0 +1,38 @@
+# Weekly dependency PRs. Security updates are raised separately, as needed.
+# New releases wait out Dependabot's default 3-day cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /client
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
+    groups:
+      # react and react-dom must stay on the same version, majors included.
+      react:
+        patterns:
+          - react
+          - react-dom
+      # Other majors are left ungrouped, so each gets its own PR.
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kolkata
+    groups:
+      actions:
+        patterns:
+          - "*"
