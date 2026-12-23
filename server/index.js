@@ -36,6 +36,12 @@ app.get('/{*path}', (req, res) => {
   res.sendFile(path.join(clientBuild, 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
+});
+
+// Railway sends SIGTERM when a new deployment replaces this one. Finish any
+// in-flight requests and exit 0, or it reports the old deployment as crashed.
+process.on('SIGTERM', () => {
+  server.close(() => process.exit(0));
 });

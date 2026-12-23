@@ -8,6 +8,10 @@ export default defineRailway(() => {
 
   const billSplitter = service("bill-splitter", {
     source: github("aakarshsingh/bill-splitter", { checkSuites: true }),
+    // Not "npm start": npm exits with an error on SIGTERM, so Railway reports
+    // every replaced deployment as crashed.
+    start: "node server/index.js",
+    deploy: { drainingSeconds: 30 }, // Time for an in-flight bill parse to finish.
     healthcheck: "/api/health",
     replicas: { [region]: 1 },
     volumeMounts: { "/app/data": data },
