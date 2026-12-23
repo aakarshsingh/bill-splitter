@@ -14,7 +14,7 @@ When `APP_PASSWORD` is set (Railway), every route except `/api/health` requires 
 
 | Layer | Tech |
 |---|---|
-| Frontend | React (Create React App) |
+| Frontend | React (Vite) |
 | Backend | Node.js + Express |
 | AI | Claude API (Vision) — `claude-sonnet-5-6` |
 | Storage | `people.json` in `DATA_DIR` via `fs` |
@@ -31,6 +31,8 @@ bill-splitter/
 │   │   ├── calcLib.js       # Rates + split math
 │   │   ├── imageUtils.js    # Downscale photos / capture camera frames
 │   │   └── App.jsx
+│   ├── index.html
+│   ├── vite.config.mjs      # Dev port, /api proxy, build output
 │   └── package.json
 ├── server/
 │   ├── routes/

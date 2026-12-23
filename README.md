@@ -22,7 +22,7 @@ Set `APP_PASSWORD` to require a shared password (HTTP Basic Auth, any username) 
 
 ## Tech Stack
 
-- **Frontend:** React (CRA, CSS Modules)
+- **Frontend:** React (Vite, CSS Modules)
 - **Backend:** Node.js + Express
 - **AI:** Claude API (`claude-sonnet-5-6`)
 - **Storage:** `people.json` in `DATA_DIR` (default `./data`)
@@ -44,7 +44,7 @@ ANTHROPIC_API_KEY=your-api-key-here
 ## Run
 
 ```bash
-npm run dev     # Express on :3001 + React dev server on :3000
+npm run dev     # Express on :3001 + Vite dev server on :3000
 ```
 
 Production-style (serves the built client from Express on :3001):

@@ -37,14 +37,15 @@ jobs:
       - name: Install server
         run: npm install
 
-      - name: Install client
-        run: npm install --prefix client
+      - name: Lint
+        run: npm run lint
 
-      # CI=true turns build warnings into errors.
-      - name: Build client
-        run: npm run build --prefix client
+      # Railway runs this same command with NODE_ENV=production, which skips dev
+      # dependencies. Anything the build needs must be in client dependencies.
+      - name: Install and build client
+        run: npm run build
         env:
-          CI: "true"
+          NODE_ENV: production
 
       # No API key needed: this only proves the server starts and responds.
       - name: Start server and check health
