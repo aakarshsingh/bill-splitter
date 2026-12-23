@@ -37,7 +37,7 @@
 
 ## Tooling & Commands
 
-- Node ≥18, npm. Install: `npm install && npm install --prefix client`.
+- Node ≥22.12, npm. Install: `npm install && npm install --prefix client`.
 - Dev: `npm run dev` (server :3001 + CRA :3000). `npm start` = server only (serves `client/build`).
 - Build: `npm run build` (installs client deps, `CI=false` CRA build). Strict check: `cd client && CI=true npx react-scripts build`.
 - Env: `server/.env` with `ANTHROPIC_API_KEY` (template `.env.example` at root). Railway holds the prod key.
