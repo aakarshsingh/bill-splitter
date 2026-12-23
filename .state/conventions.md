@@ -11,7 +11,7 @@
 - `data/` — gitignored; holds only `people.json` (`DATA_DIR`, Railway volume at `/app/data`). Bills are never persisted.
 - `fixtures/test-bill.json` — tracked sample for test mode.
 - `.railway/railway.ts` — Railway IaC (service, volume, healthcheck). Only TypeScript file in the repo.
-- CI: `.github/workflows/` — Claude Code PR review + `@claude` mention bot. No build/test CI.
+- CI: `.github/workflows/` — `ci.yml` (Node 22 and `npm install` like Railway, strict client build, `/api/health` check) on PRs and `main`; Claude Code PR review (skips Dependabot PRs) + `@claude` mention bot. No tests. `.github/dependabot.yml` raises weekly update PRs.
 - `CLAUDE.md` is the authoritative product spec (screens, API, schemas, formulas).
 
 ## Naming Conventions
