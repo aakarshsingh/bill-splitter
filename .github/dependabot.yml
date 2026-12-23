@@ -1,4 +1,5 @@
-# Weekly dependency PRs. Security updates are raised separately, as needed.
+# Weekly dependency PRs. Security updates are off in the repo settings: Create React
+# App blocks most of them, and their failed runs on main make Railway skip deploys.
 # New releases wait out Dependabot's default 3-day cooldown.
 version: 2
 updates:
