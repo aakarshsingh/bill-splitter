@@ -32,11 +32,13 @@ jobs:
             package-lock.json
             client/package-lock.json
 
+      # Railway also uses npm install. npm ci fails here because Node 22's npm 10
+      # rejects lockfiles written by newer npm versions.
       - name: Install server
-        run: npm ci
+        run: npm install
 
       - name: Install client
-        run: npm ci --prefix client
+        run: npm install --prefix client
 
       # CI=true turns build warnings into errors.
       - name: Build client
