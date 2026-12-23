@@ -24,7 +24,7 @@ Set `APP_PASSWORD` to require a shared password (HTTP Basic Auth, any username) 
 
 - **Frontend:** React (CRA, CSS Modules)
 - **Backend:** Node.js + Express
-- **AI:** Claude API (`claude-sonnet-5-5`)
+- **AI:** Claude API (`claude-sonnet-5-6`)
 - **Storage:** `people.json` in `DATA_DIR` (default `./data`)
 - **Hosting:** Railway
 

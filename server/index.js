@@ -20,6 +20,11 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use(requirePassword(process.env.APP_PASSWORD));
 app.use(cors());
 app.use(express.json({ limit: '50mb' }));
+// Express 5 leaves req.body undefined when no body is sent; routes destructure it
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.use('/api/parse', parseRoute);
 app.use('/api/people', peopleRoute);
@@ -27,7 +32,7 @@ app.use('/api/people', peopleRoute);
 // Serve React build in production
 const clientBuild = path.join(__dirname, '..', 'client', 'build');
 app.use(express.static(clientBuild));
-app.get('*', (req, res) => {
+app.get('/{*path}', (req, res) => {
   res.sendFile(path.join(clientBuild, 'index.html'));
 });
 
