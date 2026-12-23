@@ -41,7 +41,7 @@
 - Dev: `npm run dev` (server :3001 + CRA :3000). `npm start` = server only (serves `client/build`).
 - Build: `npm run build` (installs client deps, `CI=false` CRA build). Strict check: `cd client && CI=true npx react-scripts build`.
 - Env: `server/.env` with `ANTHROPIC_API_KEY` (template `.env.example` at root). Railway holds the prod key.
-- Railway: `railway config plan` / `railway config apply` (project `as-bill-splitter`, service `bill-splitter`, env `production`). Apply only with architect approval.
+- Railway: `railway config plan` / `railway config apply` (project `split`, service `bill-splitter`, env `prod`), from PowerShell; they fail in Git Bash. Apply only with architect approval.
 - No test runner, linter, or formatter configured.
 - **Verification:** strict build passes + manual run through all 6 screens using `fixtures/test-bill.json` (no API cost). Calc changes: compare `calcTotal` against known receipts (Goa ₹13,239.75 with alcohol-vat; Bengaluru ₹4,871.25 with indian-gst).
 
