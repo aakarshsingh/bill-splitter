@@ -16,7 +16,7 @@ When `APP_PASSWORD` is set (Railway), every route except `/api/health` requires 
 |---|---|
 | Frontend | React (Create React App) |
 | Backend | Node.js + Express |
-| AI | Claude API (Vision) — `claude-sonnet-5-5` |
+| AI | Claude API (Vision) — `claude-sonnet-5-6` |
 | Storage | `people.json` in `DATA_DIR` via `fs` |
 | Hosting | Railway (`.railway/railway.ts`, volume at `/app/data`) |
 

@@ -134,13 +134,14 @@ router.post('/', async (req, res) => {
     // Server-side fallback: a safety-classifier decline is retried on
     // Anthropic's recommended model for that category within the same call.
     const response = await client.beta.messages.create({
-      model: 'claude-sonnet-5-5',
+      model: 'claude-sonnet-5-6',
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      max_tokens: 8192,
+      max_tokens: 16000, // thinking counts toward this and can't be turned off
       system: SYSTEM_PROMPT,
       messages: [{ role: 'user', content }],
       output_config: {
+        effort: 'medium',
         format: { type: 'json_schema', schema: BILL_SCHEMA },
       },
     });
@@ -151,9 +152,13 @@ router.post('/', async (req, res) => {
     if (response.stop_reason === 'refusal') {
       return res.status(422).json({ error: 'Model declined to parse this file' });
     }
+    // The output never matched the schema, so any JSON in it may be cut off
+    if (response.stop_reason === 'schema_enforcement_failed') {
+      return res.status(502).json({ error: 'Could not read this bill; please try again' });
+    }
 
-    // Thinking blocks may come first; read the text block by type
-    const textBlock = response.content.find((b) => b.type === 'text');
+    // Thinking or fallback blocks may come first; the JSON is the last text block
+    const textBlock = response.content.findLast((b) => b.type === 'text');
     if (!textBlock) {
       return res.status(500).json({ error: 'No text in AI response' });
     }

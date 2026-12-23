@@ -32,7 +32,7 @@
 - Rates: `reviewData.rates` replaces old `tax`/`serviceCharge`/`formulaMode`; `legacyToRates` converts old JSON. `item.effectiveOverride` (paise) bypasses rates.
 - Assignments: `{ itemId: { personName: parts } }` (integer parts); fractions computed at render. Guard `prev[itemId] || {}` — items can be added after assigning.
 - IDs via `uuid` (v4) on server.
-- AI: `@anthropic-ai/sdk`, model `claude-sonnet-5-5` (architect's choice). Structured output via `output_config.format` JSON schema (nested objects need `additionalProperties: false` + `required`; no numeric constraints); read text block by `type`; handle `max_tokens` / `refusal`.
+- AI: `@anthropic-ai/sdk`, model `claude-sonnet-5-6` (architect's choice). Structured output via `output_config.format` JSON schema (nested objects need `additionalProperties: false` + `required`; no numeric constraints); read the last text block by `type`; handle `max_tokens` / `refusal` / `schema_enforcement_failed`. Thinking is always on and counts toward `max_tokens`; set `effort` explicitly.
 - Test mode: `.json` upload bypasses `/api/parse`.
 
 ## Tooling & Commands
