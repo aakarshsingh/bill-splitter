@@ -115,9 +115,9 @@ Created empty on server start if missing. On Railway, `DATA_DIR=/app/data` is a 
 
 ## Deployment (Railway)
 
-- Project `as-bill-splitter`, service `bill-splitter`, auto-deploys from GitHub `main`.
+- Project `split`, environment `prod`, service `bill-splitter`, at `split.aakarsh.app`. Auto-deploys from GitHub `main` once CI passes.
 - Railpack builds with root `npm run build` (installs + builds `client/`) and runs `npm start`.
-- `.railway/railway.ts` is the source of truth for the service, volume, and healthcheck. After editing: `railway config plan`, then `railway config apply`. Never commit secrets — variables use `preserve()`.
+- `.railway/railway.ts` is the source of truth for the service, volume, and healthcheck. After editing: `railway config plan`, then `railway config apply`. On Windows run these from PowerShell; they fail in Git Bash. Never commit secrets — variables use `preserve()`.
 - `ANTHROPIC_API_KEY` and `APP_PASSWORD` are Railway variables; locally the key goes in `server/.env` (leave `APP_PASSWORD` unset).
 
 ## Conventions
