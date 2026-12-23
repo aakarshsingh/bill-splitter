@@ -42,6 +42,7 @@ bill-splitter/
 │   └── index.js             # Also serves client/build and /api/health
 ├── fixtures/
 │   └── test-bill.json       # Sample parsed bill for test mode
+├── docs/                    # README screenshots
 ├── data/                    # gitignored — people.json only
 ├── .railway/railway.ts      # Railway infrastructure as code
 └── package.json

@@ -1,6 +1,8 @@
 {
   "name": "bill-splitter",
   "version": "1.0.0",
+  "description": "Split restaurant bills fairly: photograph a bill, let Claude parse it, assign items to people, and get each share with the right tax and service charge.",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",

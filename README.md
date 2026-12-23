@@ -1,68 +1,116 @@
 # Bill Splitter
 
-Split restaurant bills fairly. Upload or photograph a bill, let AI parse it, assign items to people, and get a per-person split with tax and service charge handled correctly — including bills where food and alcohol are taxed differently.
+[![CI](https://github.com/aakarshsingh/bill-splitter/actions/workflows/ci.yml/badge.svg)](https://github.com/aakarshsingh/bill-splitter/actions/workflows/ci.yml)
 
-## Features
+Split restaurant bills by what each person actually had. Photograph the bill, let Claude read it, assign items to people, and share the result on WhatsApp.
 
-- AI bill parsing via Claude Vision (images and PDFs, with page picker for multi-page PDFs)
-- In-app camera on the Upload screen (falls back to the phone's camera app on non-https)
-- Per-category tax and service charge grid (food vs alcohol), with presets:
-  Indian GST, GST + alcohol VAT (e.g. Goa), Flat, Compound
-- Per-item effective price override for one-off taxes (e.g. cess)
-- Bill total reconciliation, tolerant of ₹1 round-off
-- Fast manual assignment: tap to toggle people, +/- to weight shares, copy-from-above, split remaining equally, unassigned filter, progress bar, qty/unit hints
-- Per-person split with itemised breakdown and discounts
-- WhatsApp-friendly summary, PNG export, JSON export
-- Test mode — upload a JSON file to skip the AI call
-- 6-step wizard: Upload → Review → People → Assign → Split → Output
+It is built for Indian bills, where food and alcohol are taxed differently and GST is often charged on the service charge too. Each person's share carries the right tax for what they ordered.
 
-Only the people list is stored. Bills are never saved on the server.
+<p>
+  <img src="docs/assign.png" width="49%" alt="Assign screen: bill items as rows, people as columns, with each person's share and running total">
+  <img src="docs/split.png" width="49%" alt="Split screen: each person's total and percentage of the bill, with discount options">
+</p>
 
-Set `APP_PASSWORD` to require a shared password (HTTP Basic Auth, any username) on everything except `/api/health`. The Railway deployment has it set; leave it unset locally.
+## How it works
 
-## Tech Stack
+1. **Upload:** take a photo, or drop in an image or PDF. Multi-page PDFs get a page picker.
+2. **Review:** check the parsed items, tax rates and bill total, and fix anything that's off.
+3. **People:** pick who was there from your saved list, or add someone new.
+4. **Assign:** tap to add people to an item, and use +/- when someone had a bigger share.
+5. **Split:** see each person's total with an itemised breakdown. Apply a discount by percentage, flat amount or final total.
+6. **Output:** copy a WhatsApp summary, or export a PNG or JSON.
 
-- **Frontend:** React (Vite, CSS Modules)
-- **Backend:** Node.js + Express
-- **AI:** Claude API (`claude-sonnet-5-6`)
-- **Storage:** `people.json` in `DATA_DIR` (default `./data`)
-- **Hosting:** Railway
+You can go back to any completed step without losing your work.
 
-## Setup
+## Tax and service charge
+
+Food and alcohol each have their own service charge, tax, and tax-on-service-charge rates:
+
+```
+effective = base + service charge + tax on base + tax on service charge
+```
+
+With 10% service charge and 5% GST under the Indian GST preset:
+
+| Item | Base | Service charge | Tax on base | Tax on SC | Effective |
+|---|---|---|---|---|---|
+| Butter Chicken (food) | ₹420.00 | ₹42.00 | ₹21.00 | ₹2.10 | **₹485.10** |
+| Beer × 2 (alcohol) | ₹600.00 | ₹60.00 | – | ₹3.00 | **₹663.00** |
+
+The rates are read from the bill and stay editable. Presets cover the common cases:
+
+| Preset | Use it when |
+|---|---|
+| Indian GST | Alcohol prices already include tax (e.g. Bengaluru) |
+| GST + alcohol VAT | VAT is added on top of alcohol (e.g. Goa, 22%) |
+| Flat | Everything has the same rates, with no tax on service charge |
+| Compound | Everything has the same rates, with tax on service charge |
+
+For one-off taxes such as cess, you can override the final price of a single item.
+
+## Getting started
+
+You need Node.js 22.12 or later, and an [Anthropic API key](https://platform.claude.com/) to parse real bills.
 
 ```bash
+git clone https://github.com/aakarshsingh/bill-splitter.git
+cd bill-splitter
 npm install
 npm install --prefix client
+cp .env.example server/.env    # then add your API key
+npm run dev
 ```
 
-Create `server/.env`:
+Open http://localhost:3000. The API runs on port 3001.
 
-```
-ANTHROPIC_API_KEY=your-api-key-here
-```
+**No API key?** Upload [`fixtures/test-bill.json`](fixtures/test-bill.json) instead of a photo to skip the AI step. Files from **Export JSON** work the same way.
 
-## Run
-
-```bash
-npm run dev     # Express on :3001 + Vite dev server on :3000
-```
-
-Production-style (serves the built client from Express on :3001):
+To run the production build, served by Express at http://localhost:3001:
 
 ```bash
 npm run build
 npm start
 ```
 
-## Test Mode
+## Configuration
 
-Upload `fixtures/test-bill.json` (or any JSON matching the parse output, including files from **Export JSON**) to skip the AI call.
+Set these in `server/.env` locally, or as variables on your host.
 
-## Deploy
+| Variable | Default | Purpose |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | – | Needed to parse images and PDFs |
+| `APP_PASSWORD` | unset | Requires this password (HTTP Basic Auth, any username) on everything except `/api/health` |
+| `DATA_DIR` | `./data` | Where `people.json` is stored |
+| `PORT` | `3001` | Server port |
 
-Deployed on Railway from `main`. Infrastructure (service, volume for `/app/data`, healthcheck) is defined in `.railway/railway.ts`:
+Set `APP_PASSWORD` on any public deployment. Without it, anyone with the URL can use your API key.
+
+## Privacy
+
+The app stores only the list of people's names. Bill images and PDFs are sent to the Claude API for parsing and are never saved by the app.
+
+## Tech stack
+
+- **Frontend:** React, Vite, CSS Modules
+- **Backend:** Node.js, Express
+- **AI:** Claude API (`claude-sonnet-5-6`) with vision and structured output
+- **Hosting:** Railway
+
+## Deployment
+
+The live app at [split.aakarsh.app](https://split.aakarsh.app) is password-protected for personal use. It deploys to Railway from `main` once CI passes.
+
+The service, volume and healthcheck are defined in [`.railway/railway.ts`](.railway/railway.ts). To deploy your own copy, change the repository and domain in that file, then run:
 
 ```bash
-railway config plan     # preview
-railway config apply    # apply
+railway config plan     # preview changes
+railway config apply    # apply them
 ```
+
+## Development
+
+Run `npm run lint` and `npm run build` before opening a pull request; CI runs both. See [`CLAUDE.md`](CLAUDE.md) for the screens, API and split calculation in detail.
+
+## License
+
+[MIT](LICENSE)
