@@ -1,5 +1,5 @@
-# Weekly dependency PRs. Security updates are off in the repo settings: Create React
-# App blocks most of them, and their failed runs on main make Railway skip deploys.
+# Weekly dependency PRs. Security updates are controlled in the repo settings. If one
+# fails on main, Railway skips that commit's deploy.
 # New releases wait out Dependabot's default 3-day cooldown.
 version: 2
 updates:
@@ -18,6 +18,11 @@ updates:
         patterns:
           - react
           - react-dom
+      # The React plugin requires a matching vite major.
+      vite:
+        patterns:
+          - vite
+          - "@vitejs/*"
       # Other majors are left ungrouped, so each gets its own PR.
       npm-minor-patch:
         patterns:

@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "start": "node server/index.js",
-    "build": "npm install --prefix client && CI=false npm run build --prefix client",
+    "build": "npm install --prefix client && npm run build --prefix client",
     "server": "node server/index.js",
-    "client": "npm start --prefix client"
+    "client": "npm start --prefix client",
+    "lint": "eslint ."
   },
   "engines": {
     "node": ">=22.12"
@@ -22,6 +23,10 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "railway": "^3.26.0"
   }
 }

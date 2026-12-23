@@ -76,7 +76,7 @@ export default function Review({ file, previewUrl, pdfPage, initialData, onConfi
       }
     };
     loadData();
-  }, [file, hasInitial]);
+  }, [file, pdfPage, hasInitial]);
 
   const updateItem = (id, field, value) => {
     setItems((prev) =>
